@@ -165,6 +165,30 @@ test("US-02: color inheritance, explicit override, clearing override, and unrela
   );
 });
 
+test("US-02: custom hex colors are accepted and invalid colors are rejected", async() => {
+  await alice
+    .put(`/api/tabs/${aliceTab}/color`)
+    .send({default_color: "#123ABC"})
+    .expect(200);
+
+  const tab = (await alice.get("/api/tabs")).body.tabs.find(
+    (t) => t._id === String(aliceTab),
+  );
+
+  assert.equal(tab.default_color, "#123abc");
+  for(const bad of ["red", "#12345", "#hffggh", ""]) {
+    await alice
+      .put(`/api/tabs/${aliceTab}/color`)
+      .send({default_color: bad})
+      .expect(400);
+  }
+
+  await alice
+    .put(`/api/tabs/${aliceTab}/color`)
+    .send({default_color: "#245a48"})
+    .expect(200);
+});
+
 test("invalid event edits and cross-account mutations leave saved records unchanged", async () => {
   const before = await db
     .collection("events")
