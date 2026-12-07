@@ -105,7 +105,7 @@ export async function createApp(db, { secure = false } = {}) {
       .clearCookie("cstda_session", { ...cookie, maxAge: undefined })
       .json({ message: "Logged out." });
   });
-  app.get("/api/palette", (req, res) => res.json({ colors: PALETTE }));
+
   app.get("/api/tabs", async (req, res) =>
     res.json({
       tabs: await tabs

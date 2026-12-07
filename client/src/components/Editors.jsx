@@ -1,13 +1,7 @@
 import { useState } from "react";
 import { Dialog } from "./Dialog";
-const colors = [
-  ["#245a48", "Forest"],
-  ["#3966b5", "Blue"],
-  ["#8b52a1", "Purple"],
-  ["#bf5c38", "Terracotta"],
-  ["#a67518", "Gold"],
-  ["#b94670", "Rose"],
-];
+import { PALETTE } from "../palette";
+
 export function ColorPicker({ value, onChange, inherit = false }) {
   return (
     <fieldset className="palette">
@@ -25,7 +19,7 @@ export function ColorPicker({ value, onChange, inherit = false }) {
         </label>
       )}
       <div className="swatches">
-        {colors.map(([color, name]) => (
+        {PALETTE.map(([color, name]) => (
           <label
             key={color}
             className={`swatch ${value === color ? "chosen" : ""}`}

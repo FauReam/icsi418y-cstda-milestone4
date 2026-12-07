@@ -22,7 +22,6 @@ MongoDB does not enforce foreign keys. Routes enforce the M3 ownership and refer
 | `POST /api/auth/login` | `{username,password}` → `{user:{username}}`; sets session cookie. |
 | `GET /api/auth/me` | Current public account identity. |
 | `POST /api/auth/logout` | Invalidates session and clears cookie. |
-| `GET /api/palette` | Approved palette values. |
 | `GET /api/tabs` | Own tabs. |
 | `POST /api/tabs` | `{name,default_color}` → new tab. |
 | `PUT /api/tabs/:id/color` | `{default_color}` → updated own tab. |
