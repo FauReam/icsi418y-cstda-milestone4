@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Dialog } from "./Dialog";
-import { PALETTE } from "../palette";
+import { DEFAULT_COLOR, PALETTE } from "../palette";
 
 export function ColorPicker({ value, onChange, inherit = false }) {
+  const isCustom = Boolean(value) && !PALETTE.some(([c]) => c === value);
   return (
     <fieldset className="palette">
       <legend>Color</legend>
@@ -36,6 +37,16 @@ export function ColorPicker({ value, onChange, inherit = false }) {
             {name}
           </label>
         ))}
+        <label className={`swatch custom ${isCustom ? "chosen" : ""}`}>
+          <input
+            type="color"
+            value={value || DEFAULT_COLOR}
+            onChange={(e) => onChange(e.target.value)}
+            aria-label="Custom color"
+          />
+          Custom
+        </label>
+
       </div>
     </fieldset>
   );
