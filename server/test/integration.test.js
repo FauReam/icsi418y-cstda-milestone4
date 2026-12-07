@@ -165,10 +165,10 @@ test("US-02: color inheritance, explicit override, clearing override, and unrela
   );
 });
 
-test("US-02: custom hex colors are accepted and invalid colors are rejected", async() => {
+test("US-02: custom hex colors are accepted and invalid colors are rejected", async () => {
   await alice
     .put(`/api/tabs/${aliceTab}/color`)
-    .send({default_color: "#123ABC"})
+    .send({ default_color: "#123ABC" })
     .expect(200);
 
   const tab = (await alice.get("/api/tabs")).body.tabs.find(
@@ -176,25 +176,25 @@ test("US-02: custom hex colors are accepted and invalid colors are rejected", as
   );
 
   assert.equal(tab.default_color, "#123abc");
-  for(const bad of ["red", "#12345", "#hffggh", ""]) {
+  for (const bad of ["red", "#12345", "#hffggh", ""]) {
     await alice
       .put(`/api/tabs/${aliceTab}/color`)
-      .send({default_color: bad})
+      .send({ default_color: bad })
       .expect(400);
   }
 
   await alice
     .put(`/api/tabs/${aliceTab}/color`)
-    .send({default_color: "#245a48"})
+    .send({ default_color: "#245a48" })
     .expect(200);
 });
 
 test("US-02/04: a new tab can be created with a custom hex color", async () => {
   const created = await alice
     .post("/api/tabs")
-    .send({name: "Custom Color Tab", default_color: "#123ABC"})
+    .send({ name: "Custom Color Tab", default_color: "#123ABC" })
     .expect(201);
-  
+
   assert.equal(created.body.tab.default_color, "#123abc");
 
   const tabs = (await alice.get("/api/tabs")).body.tabs;
@@ -203,7 +203,7 @@ test("US-02/04: a new tab can be created with a custom hex color", async () => {
 
   await alice
     .post("/api/tabs")
-    .send({name: "Bad Color Tab", default_color: "red"})
+    .send({ name: "Bad Color Tab", default_color: "red" })
     .expect(400);
 });
 

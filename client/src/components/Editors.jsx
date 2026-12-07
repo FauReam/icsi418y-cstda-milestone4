@@ -37,16 +37,26 @@ export function ColorPicker({ value, onChange, inherit = false }) {
             {name}
           </label>
         ))}
-        <label className={`swatch custom ${isCustom ? "chosen" : ""}`}>
+        <label
+          className={`swatch custom ${isCustom ? "chosen" : ""}`}
+          style={{ "--swatch": value || DEFAULT_COLOR }}
+        >
+          <input
+            type="radio"
+            name="color"
+            checked={isCustom}
+            tabIndex={-1}
+            aria-hidden="true"
+          />
+          <span aria-hidden="true" />
+          Custom
           <input
             type="color"
             value={value || DEFAULT_COLOR}
             onChange={(e) => onChange(e.target.value)}
             aria-label="Custom color"
           />
-          Custom
         </label>
-
       </div>
     </fieldset>
   );

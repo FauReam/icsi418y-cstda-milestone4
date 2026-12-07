@@ -27,7 +27,7 @@ export function title(value, label = "Title") {
 export function color(value, optional = false) {
   if (optional && (value === null || value === "")) return null;
   if (typeof value !== "string" || !/^#[0-9a-f]{6}$/i.test(value))
-    throw new HttpError(400, "Choose a valid color like #3366cc");
+    throw new HttpError(400, "Choose a valid color like #3366cc.");
   return value.toLowerCase();
 }
 export function validDate(value) {

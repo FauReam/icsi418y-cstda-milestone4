@@ -209,7 +209,7 @@ export default function App() {
               onClick={() =>
                 setModal({
                   kind: "tab",
-                  data: { name: "", default_color: DEFAULT_COLOR},
+                  data: { name: "", default_color: DEFAULT_COLOR },
                 })
               }
             >

@@ -908,6 +908,18 @@ dialog::backdrop {
   border-color: #588766;
   background: #f0f5f1;
 }
+.swatch.custom input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch.custom:focus-within {
+  outline: 2px solid #588766;
+  outline-offset: 2px;
+}
 .inherit {
   flex-direction: row;
   align-items: center;
