@@ -167,12 +167,15 @@ export async function createApp(db, { secure = false } = {}) {
       .find(query)
       .sort({ date: 1, start_time: 1, _id: 1 })
       .toArray();
+
+    const tabColors = new Map(
+      ownTabs.map((t) => [t._id.toString(), t.default_color]),
+    );
     res.json({
       events: rows.map((event) => ({
         ...event,
         effective_color:
-          event.color_override ||
-          ownTabs.find((t) => t._id.equals(event.tab_id)).default_color,
+          event.color_override || tabColors.get(event.tab_id.toString()),
       })),
     });
   });
