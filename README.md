@@ -83,6 +83,6 @@ This is a local classroom prototype. For external hosting, configure HTTPS and `
 
 ## Team
 
-Matthew Higgins, Klayton Demale, Jiayu Liao, Yu-Fan Lin, and Gopika Madhurima Sarvepalli. Record each member’s actual Milestone 4 work in the report; prior milestone responsibilities do not establish new contributions.
+Matthew Higgins, Klayton Demale, Jiayu Liao, Yu-Fan Lin, and Gopika Madhurima Sarvepalli. 
 
 Course source documents were reviewed locally. Original reports, private course attachments, credentials, and runtime database contents are not included in this repository.
