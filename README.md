@@ -1,11 +1,9 @@
-# CSTDA · Milestone 4 prototype foundation
+# CSTDA · Combined Scheduling and To-Do List Application
 
 Combined Scheduling and To-Do List Application for ICSI 418Y, Team 03.
 React + Vite frontend, Express/Node API, MongoDB persistence. This standalone repository follows the Team 03 Milestone 1–3 design and the structure used in the PA2–PA4 assignments.
 
-The foundation implements the six MVP workflows: month/day calendar, category and event colors, task priorities, category tabs, event CRUD, and task CRUD/completion. Login protects each account’s saved data. Shared calendars and recurring events remain out of scope.
-
-**Milestone 4 requires at least 60% of the six planned MVP stories, so at least four stories must pass their acceptance criteria.** The submission also needs a PDF report and a 3–5 minute annotated video. This repository supplies the application and preparation templates; final team acceptance, actual contribution statements, the PDF, and the recorded video remain team work.
+The foundation implements the six MVP workflows: month/day calendar, category and event colors, task priorities, category tabs, event CRUD, and task CRUD/completion. Login protects each account’s saved data. 
 
 ## Run locally
 
