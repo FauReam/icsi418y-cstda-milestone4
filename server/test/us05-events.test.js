@@ -92,3 +92,80 @@ test("US-05: reject missing/blank/overlong titles, invalid dates, and invalid ti
     assert.ok(res.body.message, "Expected descriptive validation message");
   }
 });
+
+test("US-05: edit event preserves ID and invalid updates leave saved event unchanged", async () => {
+  const created = await student
+    .post("/api/events")
+    .send({
+      title: "Draft Review",
+      date: "2026-12-10",
+      start_time: "11:00",
+      tab_id: String(generalTab),
+    })
+    .expect(201);
+  const id = created.body.event._id;
+
+  const updated = await student
+    .put(`/api/events/${id}`)
+    .send({
+      title: "Final Review",
+      date: "2026-12-10",
+      start_time: "11:30",
+      end_time: "12:30",
+      tab_id: String(generalTab),
+    })
+    .expect(200);
+
+  assert.equal(updated.body.event._id, id);
+  assert.equal(updated.body.event.title, "Final Review");
+  assert.equal(updated.body.event.end_time, "12:30");
+
+  await student
+    .put(`/api/events/${id}`)
+    .send({
+      title: "Final Review",
+      date: "2026-12-10",
+      start_time: "11:30",
+      end_time: "10:00",
+      tab_id: String(generalTab),
+    })
+    .expect(400);
+
+  const afterInvalid = await student
+    .get("/api/events?from=2026-12-10&to=2026-12-10")
+    .expect(200);
+  assert.equal(afterInvalid.body.events.length, 1);
+  assert.equal(afterInvalid.body.events[0].title, "Final Review");
+  assert.equal(afterInvalid.body.events[0].end_time, "12:30");
+});
+
+test("US-05: deleting an event removes only that event and returns 404 on repeat delete", async () => {
+  const keep = await student
+    .post("/api/events")
+    .send({
+      title: "Keep Me",
+      date: "2026-12-11",
+      start_time: "08:00",
+      tab_id: String(generalTab),
+    })
+    .expect(201);
+  const remove = await student
+    .post("/api/events")
+    .send({
+      title: "Disposable Event",
+      date: "2026-12-11",
+      start_time: "09:00",
+      tab_id: String(generalTab),
+    })
+    .expect(201);
+
+  await student.delete(`/api/events/${remove.body.event._id}`).expect(204);
+  await student.delete(`/api/events/${remove.body.event._id}`).expect(404);
+
+  const remaining = await student
+    .get("/api/events?from=2026-12-11&to=2026-12-11")
+    .expect(200);
+  assert.equal(remaining.body.events.length, 1);
+  assert.equal(remaining.body.events[0]._id, keep.body.event._id);
+  assert.equal(remaining.body.events[0].title, "Keep Me");
+});
