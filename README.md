@@ -57,14 +57,6 @@ server/src/
   validation.js              Shared API input rules
   db.js                      MongoDB connection and indexes
   seed.js                    Account and General-tab provisioning
-docs/
-  requirements.md            M2 story IDs, M3 rules, and M4 deliverables
-  architecture.md            Data model and API contract
-  acceptance-checklist.md    Browser acceptance procedure
-  prototype-report.md       Report template; fill actual outcomes/work
-  demo-script.md            4-minute story-labeled video plan
-  verification.md           Executed checks and remaining limitations
-  handoff-zh.md              中文交接说明
 ```
 
 ## Design decisions
