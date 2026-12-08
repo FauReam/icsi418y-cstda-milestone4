@@ -95,8 +95,10 @@ export function Editor({ modal, tabs, onClose, onSave, onDelete }) {
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [confirm, setConfirm] = useState(false);
-  const change = (key, value) =>
+  const change = (key, value) => {
+    if (error) setError("");
     setForm((current) => ({ ...current, [key]: value }));
+  };
   const name =
     kind === "event"
       ? "event"
@@ -173,6 +175,12 @@ export function Editor({ modal, tabs, onClose, onSave, onDelete }) {
           {kind !== "tabColor" && (
             <label>
               {kind === "tab" ? "Tab name" : "Title"}
+              {kind === "event" && (
+                <span className="optional">
+                  {" "}
+                  ({(form.title ?? "").trim().length}/120)
+                </span>
+              )}
               <input
                 autoFocus
                 required
