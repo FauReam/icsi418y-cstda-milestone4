@@ -67,7 +67,7 @@ server/src/
 - Tasks belong to users, independent of tabs. Priority defaults to Medium; completion defaults to false.
 - Dates are local calendar strings with single-day start/end times. End time, if supplied, must follow start time. The UI and seed use the device’s local time zone; use the same time zone for the demonstration.
 - Login uses salted scrypt hashes and random HttpOnly/SameSite=Strict session cookies. The server stores only token digests and enforces expiry and ownership on each saved-data request. Seed provisioning replaces signup, as specified in M3.
-- The app uses its own `cstda` database and does not migrate PA2–PA4 passwords or data.
+- The app uses its own `cstda` database for passwords and data. 
 
 This is a local classroom prototype. For external hosting, configure HTTPS and `COOKIE_SECURE=true`, database authentication, deployment configuration, and operational account provisioning. Password reset, multi-user tab sharing, recurrence, pagination, and public deployment are not implemented.
 
