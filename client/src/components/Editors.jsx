@@ -1,14 +1,9 @@
 import { useState } from "react";
 import { Dialog } from "./Dialog";
-const colors = [
-  ["#245a48", "Forest"],
-  ["#3966b5", "Blue"],
-  ["#8b52a1", "Purple"],
-  ["#bf5c38", "Terracotta"],
-  ["#a67518", "Gold"],
-  ["#b94670", "Rose"],
-];
+import { DEFAULT_COLOR, PALETTE } from "../palette";
+
 export function ColorPicker({ value, onChange, inherit = false }) {
+  const isCustom = Boolean(value) && !PALETTE.some(([c]) => c === value);
   return (
     <fieldset className="palette">
       <legend>Color</legend>
@@ -25,7 +20,7 @@ export function ColorPicker({ value, onChange, inherit = false }) {
         </label>
       )}
       <div className="swatches">
-        {colors.map(([color, name]) => (
+        {PALETTE.map(([color, name]) => (
           <label
             key={color}
             className={`swatch ${value === color ? "chosen" : ""}`}
@@ -42,6 +37,26 @@ export function ColorPicker({ value, onChange, inherit = false }) {
             {name}
           </label>
         ))}
+        <label
+          className={`swatch custom ${isCustom ? "chosen" : ""}`}
+          style={{ "--swatch": value || DEFAULT_COLOR }}
+        >
+          <input
+            type="radio"
+            name="color"
+            checked={isCustom}
+            tabIndex={-1}
+            aria-hidden="true"
+          />
+          <span aria-hidden="true" />
+          Custom
+          <input
+            type="color"
+            value={value || DEFAULT_COLOR}
+            onChange={(e) => onChange(e.target.value)}
+            aria-label="Custom color"
+          />
+        </label>
       </div>
     </fieldset>
   );

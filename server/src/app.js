@@ -105,7 +105,6 @@ export async function createApp(db, { secure = false } = {}) {
       .clearCookie("cstda_session", { ...cookie, maxAge: undefined })
       .json({ message: "Logged out." });
   });
-  app.get("/api/palette", (req, res) => res.json({ colors: PALETTE }));
   app.get("/api/tabs", async (req, res) =>
     res.json({
       tabs: await tabs
@@ -167,12 +166,15 @@ export async function createApp(db, { secure = false } = {}) {
       .find(query)
       .sort({ date: 1, start_time: 1, _id: 1 })
       .toArray();
+
+    const tabColors = new Map(
+      ownTabs.map((t) => [t._id.toString(), t.default_color]),
+    );
     res.json({
       events: rows.map((event) => ({
         ...event,
         effective_color:
-          event.color_override ||
-          ownTabs.find((t) => t._id.equals(event.tab_id)).default_color,
+          event.color_override || tabColors.get(event.tab_id.toString()),
       })),
     });
   });

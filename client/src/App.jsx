@@ -14,6 +14,7 @@ import { api } from "./api";
 import { Calendar } from "./components/Calendar";
 import { Editor } from "./components/Editors";
 import { dateKey, localDate } from "./date";
+import { DEFAULT_COLOR } from "./palette";
 
 export default function App() {
   const [user, setUser] = useState(null),
@@ -215,7 +216,7 @@ export default function App() {
               onClick={() =>
                 setModal({
                   kind: "tab",
-                  data: { name: "", default_color: "#245a48" },
+                  data: { name: "", default_color: DEFAULT_COLOR },
                 })
               }
             >
@@ -581,7 +582,7 @@ function Login({ onLogin, error: parentError }) {
         </span>
       </section>
       <section className="login-card">
-        <CalendarDays size={32} color="#245a48" />
+        <CalendarDays size={32} color={DEFAULT_COLOR} />
         <h2>Welcome to your day.</h2>
         <p>Log in to your personal workspace.</p>
         <form onSubmit={submit}>
