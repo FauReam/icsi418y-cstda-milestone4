@@ -940,7 +940,7 @@ dialog::backdrop {
   opacity: 0;
   cursor: pointer;
 }
-.swatch.custom:focus-within {
+.swatch.custom:has(input:focus-visible) {
   outline: 2px solid #588766;
   outline-offset: 2px;
 }
