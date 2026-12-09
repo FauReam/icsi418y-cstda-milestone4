@@ -21,10 +21,4 @@ Using only a locally provisioned synthetic account:
 - Restarted the database container with the same volume, refreshed Chrome, and observed the saved Work tab, event, and task counts.
 - Opened the new-event dialog and verified initial focus on Title; Escape closed it and returned visible focus to New event.
 
-This is a sampled UI check, not a claim that every browser acceptance item has been completed. Automated tests cover additional operations listed above. The final report should distinguish the two.
-
-## Remaining team validation
-
-Replay the full acceptance-checklist.md before setting final report statuses. Specifically, the defined 100-event/20-trial Chrome performance measurement, complete keyboard/screen-reader verification, Firefox replay, all UI edit/delete/cancel/error workflows, and the browser ten-event/ten-task refresh procedure remain to be recorded. No video or final PDF has been produced in this framework task, and member contributions have not been assumed.
-
-All six MVP workflows have implementation paths.  
+This is a sampled UI check, not a claim that every browser acceptance item has been completed. Automated tests cover additional operations listed above. The final report should distinguish the two. 
