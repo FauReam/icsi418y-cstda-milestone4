@@ -26,6 +26,8 @@ export default function App() {
     [notice, setNotice] = useState(""),
     [activeTab, setActiveTab] = useState("all"),
     [view, setView] = useState("calendar");
+  const [priorityFilter, setPriorityFilter] = useState("all");
+  const [hideCompleted, setHideCompleted] = useState(false);
   const today = dateKey(new Date());
   const [selected, setSelected] = useState(today),
     [month, setMonth] = useState(localDate(today)),
@@ -40,6 +42,8 @@ export default function App() {
     setTasks([]);
     setModal(null);
     setActiveTab("all");
+    setPriorityFilter("all");
+    setHideCompleted(false);
     setNotice("");
   }
   async function load() {
@@ -151,6 +155,9 @@ export default function App() {
   const filtered = events.filter(
     (event) => activeTab === "all" || event.tab_id === activeTab,
   );
+
+  const filteredTasks = tasks.filter((task) => (priorityFilter === "all" || task.priority === priorityFilter) && (!hideCompleted || !task.is_completed));
+
   const agenda = filtered.filter((event) => event.date === selected);
   const selectedTab = tabs.find((tab) => tab._id === activeTab),
     remaining = tasks.filter((task) => !task.is_completed).length;
@@ -426,6 +433,25 @@ export default function App() {
               </h2>
               <p>Tasks stay with your account across all calendar tabs.</p>
             </header>
+            <div className= "task-filters">
+              <label>
+                Filter by priority:
+                <select value={priorityFilter} onChange={(event) => setPriorityFilter(event.target.value)}>
+                  <option value="all">All priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </label>
+              <label className="hide-completed">
+                <input
+                  type="checkbox"
+                  checked={hideCompleted}
+                  onChange={(event) => setHideCompleted(event.target.checked)}
+                />
+                Hide completed tasks
+              </label>
+            </div>
             {!tasks.length && (
               <div className="empty-state">
                 <ListTodo size={30} />
@@ -433,7 +459,14 @@ export default function App() {
                 <p>Create a task and give it a priority.</p>
               </div>
             )}
-            {[...tasks]
+            {tasks.length > 0 && filteredTasks.length === 0 && (
+              <div className="empty-state">
+                <ListTodo size={30} />
+                <h3>No Matching tasks.</h3>
+                <p>Try changing your filters.</p>
+              </div>
+            )}
+            {[...filteredTasks]
               .sort(
                 (a, b) =>
                   Number(a.is_completed) - Number(b.is_completed) ||
