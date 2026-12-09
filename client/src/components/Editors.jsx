@@ -89,14 +89,31 @@ function Footer({ busy, onClose, existing, onDelete }) {
     </footer>
   );
 }
+function validateEventForm(form) {
+  const trimmedTitle = (form.title ?? "").trim();
+  if (!trimmedTitle || trimmedTitle.length > 120)
+    return "Title must contain 1–120 characters.";
+  if (
+    !form.date ||
+    form.date < "1900-01-01" ||
+    form.date > "2100-12-31"
+  )
+    return "Enter a valid date between 1900 and 2100.";
+  if (!form.start_time) return "Enter a valid start time.";
+  if (form.end_time && form.end_time <= form.start_time)
+    return "End time must be later than start time on the same date.";
+  return "";
+}
 export function Editor({ modal, tabs, onClose, onSave, onDelete }) {
   const { kind, data } = modal;
   const [form, setForm] = useState(data),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [confirm, setConfirm] = useState(false);
-  const change = (key, value) =>
+  const change = (key, value) => {
+    if (error) setError("");
     setForm((current) => ({ ...current, [key]: value }));
+  };
   const name =
     kind === "event"
       ? "event"
@@ -157,14 +174,28 @@ export function Editor({ modal, tabs, onClose, onSave, onDelete }) {
       ) : (
         <form
           className="editor-form"
+          noValidate={kind === "event"}
           onSubmit={(event) => {
             event.preventDefault();
+            if (kind === "event") {
+              const validationError = validateEventForm(form);
+              if (validationError) {
+                setError(validationError);
+                return;
+              }
+            }
             perform(() => onSave(kind, form));
           }}
         >
           {kind !== "tabColor" && (
             <label>
               {kind === "tab" ? "Tab name" : "Title"}
+              {kind === "event" && (
+                <span className="optional">
+                  {" "}
+                  ({(form.title ?? "").trim().length}/120)
+                </span>
+              )}
               <input
                 autoFocus
                 required

@@ -1,11 +1,9 @@
-# CSTDA · Milestone 4 prototype foundation
+# CSTDA · Combined Scheduling and To-Do List Application
 
 Combined Scheduling and To-Do List Application for ICSI 418Y, Team 03.
 React + Vite frontend, Express/Node API, MongoDB persistence. This standalone repository follows the Team 03 Milestone 1–3 design and the structure used in the PA2–PA4 assignments.
 
-The foundation implements the six MVP workflows: month/day calendar, category and event colors, task priorities, category tabs, event CRUD, and task CRUD/completion. Login protects each account’s saved data. Shared calendars and recurring events remain out of scope.
-
-**Milestone 4 requires at least 60% of the six planned MVP stories, so at least four stories must pass their acceptance criteria.** The submission also needs a PDF report and a 3–5 minute annotated video. This repository supplies the application and preparation templates; final team acceptance, actual contribution statements, the PDF, and the recorded video remain team work.
+The foundation implements the six MVP workflows: month/day calendar, category and event colors, task priorities, category tabs, event CRUD, and task CRUD/completion. Login protects each account’s saved data. 
 
 ## Run locally
 
@@ -59,14 +57,6 @@ server/src/
   validation.js              Shared API input rules
   db.js                      MongoDB connection and indexes
   seed.js                    Account and General-tab provisioning
-docs/
-  requirements.md            M2 story IDs, M3 rules, and M4 deliverables
-  architecture.md            Data model and API contract
-  acceptance-checklist.md    Browser acceptance procedure
-  prototype-report.md       Report template; fill actual outcomes/work
-  demo-script.md            4-minute story-labeled video plan
-  verification.md           Executed checks and remaining limitations
-  handoff-zh.md              中文交接说明
 ```
 
 ## Design decisions
@@ -77,12 +67,12 @@ docs/
 - Tasks belong to users, independent of tabs. Priority defaults to Medium; completion defaults to false.
 - Dates are local calendar strings with single-day start/end times. End time, if supplied, must follow start time. The UI and seed use the device’s local time zone; use the same time zone for the demonstration.
 - Login uses salted scrypt hashes and random HttpOnly/SameSite=Strict session cookies. The server stores only token digests and enforces expiry and ownership on each saved-data request. Seed provisioning replaces signup, as specified in M3.
-- The app uses its own `cstda` database and does not migrate PA2–PA4 passwords or data.
+- The app uses its own `cstda` database for passwords and data. 
 
 This is a local classroom prototype. For external hosting, configure HTTPS and `COOKIE_SECURE=true`, database authentication, deployment configuration, and operational account provisioning. Password reset, multi-user tab sharing, recurrence, pagination, and public deployment are not implemented.
 
 ## Team
 
-Matthew Higgins, Klayton Demale, Jiayu Liao, Yu-Fan Lin, and Gopika Madhurima Sarvepalli. Record each member’s actual Milestone 4 work in the report; prior milestone responsibilities do not establish new contributions.
+Matthew Higgins, Klayton Demale, Jiayu Liao, Yu-Fan Lin, and Gopika Madhurima Sarvepalli. 
 
 Course source documents were reviewed locally. Original reports, private course attachments, credentials, and runtime database contents are not included in this repository.

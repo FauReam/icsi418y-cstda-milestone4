@@ -639,6 +639,30 @@ button.primary,
   margin-top: 8px;
   margin-bottom: 28px;
 }
+.task-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+.task-filters label{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+}
+.task-filters select {
+  white-space: nowrap;
+  width: 160px;
+}
+.hide-completed{
+  cursor: pointer;
+}
+.hide-completed input{
+  flex-shrink: 0;
+}
 .task-count {
   font-size: 0.75rem;
   color: #687f6f;
