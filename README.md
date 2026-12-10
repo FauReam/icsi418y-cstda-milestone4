@@ -1,7 +1,7 @@
 # CSTDA · Combined Scheduling and To-Do List Application
 
 Combined Scheduling and To-Do List Application for ICSI 418Y, Team 03.
-React + Vite frontend, Express/Node API, MongoDB persistence. This standalone repository follows the Team 03 Milestone 1–3 design and the structure used in the PA2–PA4 assignments.
+React + Vite frontend, Express/Node API, MongoDB persistence. 
 
 The foundation implements the six MVP workflows: month/day calendar, category and event colors, task priorities, category tabs, event CRUD, and task CRUD/completion. Login protects each account’s saved data. 
 
