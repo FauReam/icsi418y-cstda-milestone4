@@ -57,6 +57,8 @@ server/src/
   validation.js              Shared API input rules
   db.js                      MongoDB connection and indexes
   seed.js                    Account and General-tab provisioning
+docs/
+  verification.md           Executed checks and remaining limitations
 ```
 
 ## Design decisions
